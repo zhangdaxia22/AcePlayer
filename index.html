@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <title>AcePlayer: A Generalist 3D Game Player via Action-Conditioned Embedding Prediction of Scene Dynamics</title>
+  <meta name="description" content="AcePlayer project page. Gameplay video, closed-loop evaluation results, and the AceTrack method.">
+  <link rel="icon" href="assets/ace-mark.png" type="image/png">
+  <link rel="preload" href="assets/archivo-narrow-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#gameplay">Skip to gameplay</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="#top" aria-label="AcePlayer home"><img src="assets/ace-mark.png" width="28" height="28" alt="">AcePlayer</a>
+      <nav aria-label="Main navigation"><a href="#gameplay">Gameplay</a><a href="#results">Results</a><a href="#method">Method</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="masthead" aria-label="Paper title" tabindex="0">
+      <h1><strong>AcePlayer:</strong> A Generalist 3D Game Player via Action-Conditioned Embedding Prediction of Scene Dynamics</h1>
+    </section>
+    <div class="paper-credits" role="group" aria-label="Authors and affiliations">
+      <ul class="authors" aria-label="Authors" role="list">
+        <li>Ruoxuan Zhang<sup>1,2</sup>,</li>
+        <li>Kailing Li<sup>1,3</sup>,</li>
+        <li>Zheyuan Zhou<sup>1</sup>,</li>
+        <li>Boyang Chu<sup>1</sup>,</li>
+        <li>Yingshan Lei<sup>1</sup>,</li>
+        <li>Zhengguang Wang<sup>2</sup>,</li>
+        <li>Chenghao Yu<sup>2</sup>,</li>
+        <li>Xiaoyu Zhou<sup>1</sup>,</li>
+        <li>Hongxia Xie<sup>2</sup>,</li>
+        <li>Liang Du<sup>1</sup>,</li>
+        <li>Zixun Sun<sup>1</sup></li>
+      </ul>
+      <ol class="affiliations" aria-label="Affiliations" role="list">
+        <li><sup>1</sup> Tencent</li>
+        <li><sup>2</sup> Jilin University</li>
+        <li><sup>3</sup> East China Normal University</li>
+      </ol>
+    </div>
+    <section id="gameplay" aria-label="Gameplay demonstration">
+      <figure class="demo" id="demo">
+        <video controls playsinline preload="metadata" poster="assets/demo-poster.webp" width="1920" height="1080" aria-label="AcePlayer gameplay demo">
+          <source src="assets/aceplayer-demo.mp4" type="video/mp4">
+          <a href="assets/aceplayer-demo.mp4">Open the gameplay video</a>
+        </video>
+      </figure>
+    </section>
+    <section class="page-section" id="results" aria-labelledby="results-heading">
+      <div class="section-head"><h2 id="results-heading">Results</h2><p id="unit" class="unit">Task success rate (%) ↑</p></div>
+      <div class="tabs" id="results-tabs" aria-label="Evaluation suites">
+        <button type="button" id="tab-unseen" data-panel="panel-unseen">Unseen games</button>
+        <button type="button" id="tab-in-domain" data-panel="panel-in-domain">In-domain games</button>
+        <button type="button" id="tab-mcu" data-panel="panel-mcu">MCU All</button>
+        <button type="button" id="tab-geometry" data-panel="panel-geometry">Spatial prediction</button>
+      </div>
+      <section class="benchmark" id="panel-unseen" data-unit="Task success rate (%) ↑" aria-labelledby="title-unseen">
+        <h3 class="fallback-title" id="title-unseen">Unseen games <span>Task success rate (%) ↑</span></h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Unseen games results">
+          <table class="scores">
+            <caption class="sr-only">Unseen games. Task success rate (%) ↑. Bold values are best in each column.</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Black Myth: Wukong</th><th scope="col">Genshin Impact</th><th scope="col">Rust</th><th scope="col">Mean</th></tr></thead>
+            <tbody>
+          <tr class="our-model"><th scope="row">AcePlayer-2B</th><td><strong>31.40</strong></td><td><strong>30.60</strong></td><td><strong>32.60</strong></td><td><strong>31.53</strong></td></tr>
+          <tr><th scope="row">GPT-6.1-sol</th><td>27.80</td><td>21.60</td><td>20.00</td><td>23.13</td></tr>
+          <tr><th scope="row">Qwen3.5-2B (FT)</th><td>15.00</td><td>14.60</td><td>17.20</td><td>15.60</td></tr>
+          <tr><th scope="row">3A-VLA</th><td>12.00</td><td>11.20</td><td>12.80</td><td>12.00</td></tr>
+          <tr><th scope="row">Qwen3.5-2B</th><td>8.20</td><td>9.60</td><td>7.40</td><td>8.40</td></tr>
+          <tr><th scope="row">GameWAM</th><td>6.40</td><td>2.80</td><td>3.00</td><td>4.07</td></tr>
+          <tr><th scope="row">OpenHA</th><td>2.80</td><td>2.40</td><td>1.60</td><td>2.27</td></tr>
+          <tr><th scope="row">JARVIS-VLA</th><td>1.60</td><td>1.80</td><td>1.40</td><td>1.60</td></tr>
+          <tr><th scope="row">Open-P2P-1.2B</th><td>0.20</td><td>0.00</td><td>0.00</td><td>0.07</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="benchmark" id="panel-in-domain" data-unit="Task success rate (%) ↑" aria-labelledby="title-in-domain">
+        <h3 class="fallback-title" id="title-in-domain">In-domain games <span>Task success rate (%) ↑</span></h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="In-domain games results">
+          <table class="scores">
+            <caption class="sr-only">In-domain games. Task success rate (%) ↑. Bold values are best in each column.</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Peacekeeper Elite</th><th scope="col">Counter-Strike</th><th scope="col">GTA5</th><th scope="col">Mean</th></tr></thead>
+            <tbody>
+          <tr class="our-model"><th scope="row">AcePlayer-2B</th><td><strong>38.00</strong></td><td><strong>40.00</strong></td><td><strong>36.40</strong></td><td><strong>38.13</strong></td></tr>
+          <tr><th scope="row">GPT-6.1-sol</th><td>24.20</td><td>34.60</td><td>29.60</td><td>29.47</td></tr>
+          <tr><th scope="row">Qwen3.5-2B (FT)</th><td>25.40</td><td>20.20</td><td>22.20</td><td>22.60</td></tr>
+          <tr><th scope="row">3A-VLA</th><td>23.20</td><td>13.00</td><td>14.40</td><td>16.87</td></tr>
+          <tr><th scope="row">Qwen3.5-2B</th><td>9.80</td><td>7.80</td><td>8.60</td><td>8.73</td></tr>
+          <tr><th scope="row">GameWAM</th><td>6.80</td><td>4.40</td><td>4.00</td><td>5.07</td></tr>
+          <tr><th scope="row">OpenHA</th><td>3.40</td><td>3.40</td><td>5.20</td><td>4.00</td></tr>
+          <tr><th scope="row">JARVIS-VLA</th><td>3.40</td><td>2.60</td><td>1.40</td><td>2.47</td></tr>
+          <tr><th scope="row">Open-P2P-1.2B</th><td>0.40</td><td>0.20</td><td>0.00</td><td>0.20</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="benchmark" id="panel-mcu" data-unit="Task success rate (%) ↑" aria-labelledby="title-mcu">
+        <h3 class="fallback-title" id="title-mcu">MCU All <span>Task success rate (%) ↑</span></h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="MCU All results">
+          <table class="scores">
+            <caption class="sr-only">MCU All. Task success rate (%) ↑. Bold values are best in each column.</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Embodied</th><th scope="col">Combat</th><th scope="col">GUI</th><th scope="col">Mean</th></tr></thead>
+            <tbody>
+          <tr class="our-model"><th scope="row">AcePlayer-2B</th><td><strong>58.9</strong></td><td><strong>59.2</strong></td><td>53.4</td><td><strong>57.2</strong></td></tr>
+          <tr><th scope="row">GameWAM</th><td>47.5</td><td>32.2</td><td><strong>60.0</strong></td><td>46.6</td></tr>
+          <tr><th scope="row">Qwen3.5-2B (FT)</th><td>45.8</td><td>31.8</td><td>39.2</td><td>38.9</td></tr>
+          <tr><th scope="row">3A-VLA</th><td>33.5</td><td>35.4</td><td>34.8</td><td>34.6</td></tr>
+          <tr><th scope="row">OpenHA</th><td>30.1</td><td>31.9</td><td>32.5</td><td>31.5</td></tr>
+          <tr><th scope="row">GPT-6.1-sol</th><td>50.1</td><td>13.5</td><td>10.0</td><td>24.5</td></tr>
+          <tr><th scope="row">JARVIS-VLA</th><td>30.0</td><td>18.5</td><td>25.1</td><td>24.5</td></tr>
+          <tr><th scope="row">Open-P2P</th><td>7.0</td><td>0.4</td><td>0.0</td><td>2.5</td></tr>
+          <tr><th scope="row">Qwen3.5-2B</th><td>2.8</td><td>1.2</td><td>0.0</td><td>1.4</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="benchmark" id="panel-geometry" data-unit="Representation error ↓" aria-labelledby="title-geometry">
+        <h3 class="fallback-title" id="title-geometry">Spatial prediction <span>Representation error ↓</span></h3>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Spatial prediction results">
+          <table class="scores spatial">
+            <caption class="sr-only">Spatial prediction. Representation error ↓. Bold values are best in each column.</caption>
+            <thead><tr><th scope="col">Encoder</th><th scope="col">Target correspondence (px)</th><th scope="col">Point EPE (px)</th><th scope="col">Depth AbsRel</th></tr></thead>
+            <tbody>
+          <tr class="our-model"><th scope="row">AceTrack</th><td><strong>7.71</strong></td><td><strong>5.83</strong></td><td><strong>0.342</strong></td></tr>
+          <tr><th scope="row">V-JEPA 2.1</th><td>18.58</td><td>14.65</td><td>0.814</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+    <section class="page-section" id="method" aria-labelledby="method-heading">
+      <div class="section-head"><h2 id="method-heading">Method</h2></div>
+      <figure class="flow" aria-labelledby="pretraining-heading">
+        <figcaption id="pretraining-heading">AceTrack pretraining</figcaption>
+        <ol class="flow-steps">
+          <li class="flow-step"><div class="scene-stack" aria-hidden="true"><img src="assets/context-1.webp" alt="" loading="lazy"><img src="assets/context-2.webp" alt="" loading="lazy"><img src="assets/context-3.webp" alt="" loading="lazy"></div><span>Context frames</span></li>
+          <li class="flow-step"><div class="encoder-graphic" aria-hidden="true"><i></i><i></i><i></i></div><span>Visual encoder</span></li>
+          <li class="flow-step"><div class="condition"><small>Recorded actions</small><span class="down-arrow" aria-hidden="true"></span><b>Future predictor</b></div><span>Future features</span></li>
+          <li class="flow-step"><img class="geometry-image" src="assets/geometry.webp" alt="Point trajectories over a depth map" loading="lazy" width="80" height="80"><span>Point tracks + depth</span></li>
+        </ol>
+      </figure>
+      <figure class="flow policy" aria-labelledby="policy-heading">
+        <figcaption id="policy-heading">AcePlayer control</figcaption>
+        <ol class="flow-steps">
+          <li class="flow-step"><div class="scene-stack" aria-hidden="true"><img src="assets/rust-1-sm.webp" alt="" loading="lazy"><img src="assets/rust-2-sm.webp" alt="" loading="lazy"><img src="assets/rust-3-sm.webp" alt="" loading="lazy"></div><span>Recent frames</span></li>
+          <li class="flow-step"><div class="encoder-graphic learned" aria-hidden="true"><i></i><i></i><i></i></div><span>AceTrack + connector</span></li>
+          <li class="flow-step"><div class="condition"><small>Task instruction</small><span class="down-arrow" aria-hidden="true"></span><b>2B language model</b></div><span>Action sequence</span></li>
+          <li class="flow-step"><div class="controls-graphic" aria-hidden="true"><div class="keypad"><i>W</i><i>A</i><i>S</i><i>D</i></div><i class="mouse"></i></div><span>Keyboard + mouse</span></li>
+        </ol>
+      </figure>
+      <div class="data-block">
+        <h3 id="data-title">AceAction training data</h3>
+        <table class="dataset" aria-labelledby="data-title">
+          <tbody>
+            <tr><th scope="row">Games</th><td>41</td></tr>
+            <tr><th scope="row">Gameplay hours</th><td>5,979</td></tr>
+            <tr><th scope="row">Keyboard + mouse actions</th><td>340.34M</td></tr>
+            <tr><th scope="row">Task instructions</th><td>5.48M</td></tr>
+            <tr><th scope="row">Subgoals</th><td>11.74M</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
