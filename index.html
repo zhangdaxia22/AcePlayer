@@ -8,7 +8,7 @@
   <meta name="description" content="AcePlayer project page. Gameplay video, closed-loop evaluation results, and the AceTrack method.">
   <link rel="icon" href="assets/ace-mark.png" type="image/png">
   <link rel="preload" href="assets/archivo-narrow-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=20261210-film">
   <script defer src="site.js"></script>
 </head>
 <body id="top">
@@ -16,7 +16,7 @@
   <header class="site-header">
     <div class="wrap topbar">
       <a class="brand" href="#top" aria-label="AcePlayer home"><img src="assets/ace-mark.png" width="28" height="28" alt="">AcePlayer</a>
-      <nav aria-label="Main navigation"><a href="#gameplay">Gameplay</a><a href="#results">Results</a><a href="#method">Method</a></nav>
+      <nav aria-label="Main navigation"><a href="#gameplay">Gameplay</a><a href="#dataset-film">Dataset</a><a href="#results">Results</a><a href="#method">Method</a></nav>
     </div>
   </header>
   <main class="wrap">
@@ -48,6 +48,16 @@
         <video controls playsinline preload="metadata" poster="assets/demo-poster.webp" width="1920" height="1080" aria-label="AcePlayer gameplay demo">
           <source src="assets/aceplayer-demo.mp4" type="video/mp4">
           <a href="assets/aceplayer-demo.mp4">Open the gameplay video</a>
+        </video>
+      </figure>
+    </section>
+    <section class="page-section dataset-film" id="dataset-film" aria-labelledby="dataset-film-heading">
+      <div class="section-head"><h2 id="dataset-film-heading">AceAction dataset</h2></div>
+      <p class="film-intro">Explore gameplay and hierarchical annotations, from task instructions and subgoals to keyboard-and-mouse actions.</p>
+      <figure class="film-player">
+        <video controls playsinline preload="none" poster="assets/aceaction-dataset-overview-poster.webp" width="1920" height="1080" aria-label="AceAction dataset overview video in English">
+          <source src="assets/aceaction-dataset-overview-en.mp4" type="video/mp4">
+          <a href="assets/aceaction-dataset-overview-en.mp4">Open the dataset overview video</a>
         </video>
       </figure>
     </section>

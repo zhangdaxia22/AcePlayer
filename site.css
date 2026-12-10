@@ -245,4 +245,12 @@ a, button { -webkit-tap-highlight-color: transparent; }
   .topbar nav { gap: 10px; }
   .scores th, .scores td { padding: 8px 5px; }
 }
+.film-intro { max-width: 760px; margin: -4px 0 24px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.film-player { margin: 0; }
+.film-player video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #0d1013; border-radius: 5px; }
+@media (max-width: 530px) {
+  .topbar { flex-wrap: wrap; padding-block: 12px; gap: 4px 14px; }
+  .topbar nav { flex-wrap: wrap; }
+  .film-intro { font-size: 14px; margin-bottom: 18px; }
+}
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
